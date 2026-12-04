@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IAM Governance Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an operator console for the AI-Focused IAM Governance Framework
+   IDEA a risk-committee wall: the L×I heat matrix everyone points at, with the control switchboard beside it
+   PICTURE the live 5×5 likelihood × impact matrix; R1–R11 move as controls are switched on
+   COLOUR stone ground, black ink, brick red for risk and action, white panels (red/black/white)
+   TYPE Schibsted Grotesk 800 for titles + Schibsted Grotesk text
+   LAYOUT laptop: matrix left, figures and switchboard right; phone: title, matrix, figures, switches */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#111,#ece9e4);--mute:light-dark(#5a5651,#a8a29a);--panel:light-dark(#fff,#211f1c);--line:light-dark(#d3cfc8,#3a3632);--red:light-dark(#d71920,#ff4d52);--onred:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,4vw,46px);text-wrap:balance}h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:6px}h3{font-size:17px;letter-spacing:0}
+.band{padding:clamp(24px,3.5vw,52px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:70ch;margin:6px 0 18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:5px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--red) 10%,var(--panel))}button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.pri{background:var(--red);border-color:var(--red);color:var(--onred)}button.pri:hover{filter:brightness(1.08)}
+button:disabled{opacity:.45;cursor:default}
+.scroll{overflow-x:auto}.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 7px;border-radius:3px;border:1px solid var(--line);white-space:nowrap}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}th{font-size:13px;text-align:left;color:var(--mute);font-weight:500;border-bottom:2px solid var(--ink);padding:8px}td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;font-size:13px}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#111;color:#fff;padding:14px max(4vw,16px)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:17px}.brand b{color:#ff4d52}.back{color:#fff;font-size:15px;text-decoration:none;border:1px solid #5a5a60;border-radius:5px;padding:8px 12px}.back:hover{border-color:#ff4d52}
+.nav{display:flex;flex-wrap:wrap;gap:4px 16px}.nav a{color:#fff;text-decoration:none;font-size:15px;padding:6px 0;border-bottom:2px solid transparent}.nav a:hover{border-color:#ff4d52}
+</style>
+<header class="top"><div class="wrap">
+  <a class="back" href="index.html">&larr; Sikha Tapera</a>
+  <div class="brand">AI-Focused IAM Governance <b>Console</b></div>
+  <nav class="nav"><a href="#posture">Posture</a><a href="#register">Register</a><a href="#discover">Discover</a><a href="#govern">Govern</a><a href="#incident">Detect · Respond · Recover</a><a href="#audit">Audit</a></nav>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,2.5vw,36px);margin-top:18px}
+.mx{display:grid;grid-template-columns:28px repeat(5,minmax(0,1fr));grid-auto-rows:minmax(74px,auto);gap:4px}
+.cell{border-radius:4px;padding:6px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:4px}
+.ax{display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--mute);font-weight:700}
+.axl{writing-mode:vertical-rl;transform:rotate(180deg)}
+.chip{font-size:13px;font-weight:800;padding:2px 6px;border-radius:3px;background:var(--panel);color:var(--ink);border:1px solid var(--ink);cursor:default}
+.chip.moved{animation:pop .9s ease}@keyframes pop{0%{transform:scale(1.5);box-shadow:0 0 0 4px var(--red)}100%{transform:none}}
+.b4{background:var(--red)}.b3{background:color-mix(in srgb,var(--red) 55%,var(--panel))}.b2{background:color-mix(in srgb,var(--red) 22%,var(--panel))}.b1{background:var(--panel);border:1px solid var(--line)}
+.axcap{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:6px 0 0 32px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:10px;margin-bottom:16px}
+.fg{padding:10px 12px}.fg .v{font-size:clamp(28px,3vw,38px);font-weight:800;line-height:1}.fg .k{font-size:13px;color:var(--mute)}.fg .d{font-size:13px;font-weight:700;color:var(--red)}
+.sw h3{margin:12px 0 6px}.sw h3:first-child{margin-top:0}
+.tg{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);margin-bottom:6px;font-size:15px;line-height:1.3;padding:9px 10px}
+.tg .bx{flex:none;width:34px;height:20px;border-radius:10px;background:var(--line);position:relative;margin-top:1px;transition:background .2s}
+.tg .bx::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}
+.tg[aria-pressed=true]{border-color:var(--ink)}.tg[aria-pressed=true] .bx{background:var(--red)}.tg[aria-pressed=true] .bx::after{left:16px}
+.tg small{display:block;color:var(--mute);font-size:13px}
+.swbox{padding:14px;max-height:520px;overflow:auto}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.swbox{max-height:none}}
+@media(max-width:600px){.mx{grid-template-columns:20px repeat(5,minmax(0,1fr));grid-auto-rows:minmax(58px,auto);gap:3px}.cell{padding:3px}.chip{padding:1px 3px}}
+</style>
+<section class="band" id="posture"><div class="wrap">
+  <h1 id="headline">Framework controls cut identity risk exposure</h1>
+  <p class="lede">Switch a control on and the risks it treats move on the matrix. Scores use your approved register (likelihood × impact, 1–5 each). Sample organisation and identities; control effects are prototype assumptions for demonstration.</p>
+  <div class="hero">
+    <div>
+      <div class="mx" id="mx" role="img" aria-label="Residual risk matrix"></div>
+      <div class="axcap"><span>Impact 1 → 5</span><span>Residual position</span></div>
+    </div>
+    <div>
+      <div class="figs" id="figs"></div>
+      <div class="panel swbox sw" id="sw"></div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button id="allOn">Switch all on</button><button id="reset">Reset to baseline</button></div>
+    </div>
+  </div>
+</div></section>
+
+<style>.rate{font-weight:700}.r4{color:var(--red)}</style>
+<section class="band" id="register" style="background:var(--panel)"><div class="wrap">
+  <h2>Risk register: inherent versus residual</h2>
+  <p class="lede">R1 stays the priority until phishing-resistant authentication is in place; governance risks R6–R8 fall only when ownership and training controls are on.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Risk</th><th>CSF 2.0</th><th>Inherent</th><th>Residual</th><th>Rating</th><th>Treated by</th></tr></thead><tbody id="reg"></tbody></table></div>
+</div></section>
+
+<style>
+.flt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.flt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.flag{display:inline-block;font-size:13px;font-weight:700;color:var(--red);margin:0 6px 2px 0}
+.ok{color:var(--mute);font-size:13px}
+</style>
+<section class="band" id="discover"><div class="wrap">
+  <h2>Discover: every identity has an owner, or it gets flagged</h2>
+  <p class="lede">Humans, service accounts and AI agents in one inventory (ID.AM, PR.AA). Flags: no owner, phishable MFA on privileged access, review older than 90 days, secret older than 90 days. Fixing a flag writes to the audit log.</p>
+  <div class="flt" id="flt"></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Identity</th><th>Type</th><th>Owner</th><th>Authenticator</th><th>Privilege</th><th>Flags</th><th></th></tr></thead><tbody id="inv"></tbody></table></div>
+</div></section>
+
+<style>
+.reqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.rq{padding:14px;display:flex;flex-direction:column;gap:8px}
+.meter{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.meter i{display:block;height:100%;background:var(--red)}
+.rq ul{margin:0;padding-left:18px;font-size:15px}.rq .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.dec{font-weight:700;font-size:15px}
+</style>
+<section class="band" id="govern" style="background:var(--panel)"><div class="wrap">
+  <h2>Govern: AI recommends, a person decides</h2>
+  <p class="lede">The AI access engine scores each request and shows its reasons (GV.RR, GV.OV). It never approves on its own; requests scoring 70 or more need a second approver.</p>
+  <div class="reqs" id="reqs"></div>
+</div></section>
+
+<style>
+.inc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px)}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--ink)}
+.tl li{position:relative;padding:4px 0 12px 16px}.tl li::before{content:"";position:absolute;left:-8px;top:10px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.tl li.bad::before{background:var(--red);border-color:var(--red)}.tl li.good::before{background:var(--ink)}
+.tl .t{font-weight:800;font-variant-numeric:tabular-nums;margin-right:8px}
+.ttc{font-size:clamp(44px,6vw,72px);font-weight:800;line-height:1}
+.pb{display:grid;gap:6px;margin-top:10px}.pb button{text-align:left}.pb button.done{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:860px){.inc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="incident"><div class="wrap">
+  <h2>Detect, respond, recover: run the R1 scenario</h2>
+  <p class="lede">An AI-written payroll lure hits the finance team. What happens next depends on the controls switched on above: passkeys stop the proxy, session alerts shorten detection, a tested playbook shortens each response step.</p>
+  <div class="inc">
+    <div class="panel" style="padding:16px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><button class="pri" id="run">Run scenario</button><span class="ok" id="scnote" style="align-self:center"></span></div>
+      <ul class="tl" id="tl"><li><span class="t">—</span>Press Run scenario to start the attack.</li></ul>
+    </div>
+    <div>
+      <div class="ok">Time to contain</div>
+      <div class="ttc num" id="ttc">—</div>
+      <div class="ok" id="ttcnote">Target: under 30 minutes from first malicious sign-in.</div>
+      <div class="pb" id="pb"></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.log{list-style:none;margin:0;padding:0;max-height:360px;overflow:auto}.log li{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);gap:4px 12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.log .tm{color:var(--mute);font-variant-numeric:tabular-nums}
+@media(max-width:600px){.log li{grid-template-columns:max-content minmax(0,1fr)}.log li span:last-child{grid-column:1/-1}}
+footer{padding:20px max(4vw,16px);font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+</style>
+<section class="band" id="audit" style="background:var(--panel)"><div class="wrap">
+  <h2>Audit trail</h2>
+  <p class="lede">Every control change, fix and decision, newest first, with the person and the AI recommendation recorded side by side (GV.OV).</p>
+  <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap"><button id="copy">Copy log</button><span class="ok" id="copied" style="align-self:center"></span></div>
+  <ul class="log" id="log"></ul>
+</div></section>
+<footer><div class="wrap">Prototype of the AI-Focused IAM Governance Framework (Govern at the centre; Discover, Protect, Detect, Respond, Recover), aligned to NIST CSF 2.0 and NIST SP 800-63B. Organisation, identities and requests are sample data. Sikhanyisiwe Tapera, December 2026.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=[
+['R1','AI-generated credential phishing and session theft',5,4,'PR.AA, PR.AT, DE.CM'],
+['R2','Weak or inconsistent authentication in hybrid environments',4,4,'PR.AA'],
+['R3','Help-desk and account-recovery social engineering',3,4,'PR.AA, GV.PO'],
+['R4','Excess privilege and stale access',4,4,'PR.AA-05'],
+['R5','Inadequate identity monitoring',3,4,'DE.CM, DE.AE'],
+['R6','Ungoverned AI-driven IAM tools',3,3,'GV.RR, GV.PO, GV.OV'],
+['R7','Third-party, vendor and cloud identity risk',3,4,'GV.SC, ID.RA'],
+['R8','Uneven AI literacy and governance maturity',4,3,'GV.OC, GV.RR, PR.AT'],
+['R9','Evasion of anomaly detection',2,4,'DE.AE'],
+['R10','Slow containment after credential compromise',3,4,'RS.MI, RC.RP'],
+['R11','Non-human identities and AI agents with excess permissions',3,4,'PR.AA, GV.RR']
+].map(([id,n,L,I,csf])=>({id,n,L,I,csf}));
+const C=[
+['G1','Govern','AI tool register with a named owner for each tool',[['R6',-1,0],['R8',-1,0]]],
+['G2','Govern','Human approval and explanation for AI access decisions',[['R6',0,-1]]],
+['G3','Govern','Role-based AI literacy and lure-spotting training',[['R8',-1,0],['R1',-1,0],['R3',-1,0]]],
+['G4','Govern','IAM requirements written into vendor and cloud contracts',[['R7',-1,0]]],
+['D1','Discover','Single inventory of human, service and AI-agent identities',[['R11',-1,0],['R4',-1,0]]],
+['D2','Discover','Quarterly access reviews with owner sign-off',[['R4',-1,0],['R7',0,-1]]],
+['P1','Protect','Phishing-resistant MFA (passkeys) for admin and high-value accounts',[['R1',-2,0],['R2',-1,0]]],
+['P2','Protect','Required assurance level per system across the hybrid estate',[['R2',-1,0]]],
+['P3','Protect','Least privilege and just-in-time access for people and agents',[['R4',0,-1],['R11',0,-1]]],
+['P4','Protect','Out-of-band identity checks before any help-desk reset',[['R3',-2,0]]],
+['P5','Protect','Short-lived, rotated credentials for agents and services',[['R11',-1,0]]],
+['T1','Detect','Identity behaviour baselines and risk-based alerts',[['R5',-2,0],['R9',-1,0]]],
+['T2','Detect','Session-token reuse and new-device alerts',[['R1',0,-1],['R5',0,-1]]],
+['S1','Respond','Tested token-revocation and account-containment playbook',[['R10',-1,-1],['R1',0,-1]]],
+['C1','Recover','Clean re-enrolment and logged lessons after every incident',[['R10',-1,0],['R3',0,-1]]]
+].map(([id,f,n,e])=>({id,f,n,e}));
+const BASE=['D2','G1'];
+let on=new Set(BASE),prev={},log=[];
+const res=r=>{let L=r.L,I=r.I;C.forEach(c=>{if(on.has(c.id))c.e.forEach(([k,dl,di])=>{if(k===r.id){L+=dl;I+=di}})});return{L:Math.max(1,L),I:Math.max(1,I)}};
+const band=s=>s>=20?4:s>=12?3:s>=6?2:1;const BN=['','Low','Moderate','High','Critical'];
+const stamp=()=>{const d=new Date();return d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})};
+function audit(fn,msg){log.unshift({t:stamp(),fn,msg});drawLog()}
+
+function drawPosture(){
+  const pos={};R.forEach(r=>pos[r.id]=res(r));
+  let h='';for(let L=5;L>=1;L--){h+=`<div class="ax">${L}</div>`;for(let I=1;I<=5;I++){const here=R.filter(r=>pos[r.id].L===L&&pos[r.id].I===I);h+=`<div class="cell b${band(L*I)}" title="L${L} × I${I} = ${L*I}">${here.map(r=>{const m=prev[r.id]&&(prev[r.id].L!==L||prev[r.id].I!==I);return`<span class="chip${m?' moved':''}" title="${esc(r.n)}">${r.id}</span>`}).join('')}</div>`}}
+  $('mx').innerHTML=h;prev=pos;
+  const inh=R.reduce((a,r)=>a+r.L*r.I,0),rs=R.reduce((a,r)=>a+pos[r.id].L*pos[r.id].I,0);
+  const cnt=b=>R.filter(r=>band(pos[r.id].L*pos[r.id].I)===b).length;
+  const cut=Math.round((1-rs/inh)*100);
+  $('figs').innerHTML=[[cnt(4),'Critical',''],[cnt(3),'High',''],[rs,'Exposure points',`from ${inh}`],[cut+'%','Exposure cut',`${on.size} of ${C.length} controls`]].map(([v,k,d])=>`<div class="panel fg"><div class="v num">${v}</div><div class="k">${k}</div><div class="d">${d}</div></div>`).join('');
+  $('headline').textContent=cut>0?`Framework controls cut identity risk exposure by ${cut}%`:'Baseline identity risk exposure';
+  $('reg').innerHTML=[...R].sort((a,b)=>pos[b.id].L*pos[b.id].I-pos[a.id].L*pos[a.id].I).map(r=>{const s=pos[r.id].L*pos[r.id].I,b=band(s);const by=C.filter(c=>on.has(c.id)&&c.e.some(e=>e[0]===r.id)).map(c=>c.id).join(', ');return`<tr><td data-l="ID"><b>${r.id}</b></td><td data-l="Risk">${esc(r.n)}</td><td data-l="CSF 2.0">${esc(r.csf)}</td><td data-l="Inherent" class="num">${r.L}×${r.I} = ${r.L*r.I}</td><td data-l="Residual" class="num">${pos[r.id].L}×${pos[r.id].I} = ${s}</td><td data-l="Rating" class="rate r${b}">${BN[b]}</td><td data-l="Treated by">${by||'<span class="ok">No active control</span>'}</td></tr>`}).join('');
+}
+function drawSw(){
+  const fns=['Govern','Discover','Protect','Detect','Respond','Recover'];
+  $('sw').innerHTML=fns.map(f=>`<h3>${f}</h3>`+C.filter(c=>c.f===f).map(c=>`<button class="tg" data-c="${c.id}" aria-pressed="${on.has(c.id)}"><span class="bx"></span><span><b>${c.id}</b> ${esc(c.n)}<small>Treats ${c.e.map(e=>e[0]).filter((v,i,a)=>a.indexOf(v)===i).join(', ')}</small></span></button>`).join('')).join('');
+}
+$('sw').addEventListener('click',e=>{const b=e.target.closest('.tg');if(!b)return;const id=b.dataset.c,c=C.find(x=>x.id===id);if(on.has(id)){on.delete(id);audit(c.f,`Control ${id} switched off: ${c.n}`)}else{on.add(id);audit(c.f,`Control ${id} switched on: ${c.n}`)}b.setAttribute('aria-pressed',on.has(id));drawPosture()});
+$('allOn').onclick=()=>{C.forEach(c=>on.add(c.id));drawSw();drawPosture();audit('Govern','All framework controls switched on')};
+$('reset').onclick=()=>{on=new Set(BASE);drawSw();drawPosture();audit('Govern','Controls reset to baseline (G1, D2)')};
+
+const ID=[
+{n:'t.ncube@northbridge',t:'Human',o:'Finance',a:'SMS code',p:'Finance admin',rv:41,sec:null},
+{n:'j.moyo@northbridge',t:'Human',o:'Finance',a:'Push approval',p:'Payroll approver',rv:132,sec:null},
+{n:'r.dube@northbridge',t:'Human',o:'IT',a:'Passkey',p:'Global admin',rv:20,sec:null},
+{n:'helpdesk-01@northbridge',t:'Human',o:'Service desk',a:'Push approval',p:'Password reset',rv:96,sec:null},
+{n:'claims-summariser',t:'AI agent',o:'',a:'API key',p:'Read patient records',rv:180,sec:210},
+{n:'copilot-mail-plugin',t:'AI agent',o:'Productivity',a:'OAuth token',p:'Read all mailboxes',rv:60,sec:30},
+{n:'svc-backup',t:'Service',o:'IT',a:'Certificate',p:'Storage admin',rv:75,sec:40},
+{n:'svc-hr-sync',t:'Service',o:'',a:'Client secret',p:'Directory write',rv:300,sec:400},
+{n:'vendor-payroll-sso',t:'Third party',o:'Procurement',a:'Federated SSO',p:'Payroll export',rv:150,sec:null},
+{n:'triage-bot',t:'AI agent',o:'Security ops',a:'Workload identity',p:'Read alerts',rv:30,sec:7}
+];
+const priv=x=>/admin|approver|write|all|patient|reset|export/i.test(x.p);
+const phish=x=>/SMS|Push/.test(x.a);
+const flags=x=>{const f=[];if(!x.o)f.push(['owner','No owner']);if(priv(x)&&phish(x))f.push(['mfa','Phishable MFA']);if(x.rv>90)f.push(['rv','Review '+x.rv+'d']);if(x.sec&&x.sec>90)f.push(['sec','Secret '+x.sec+'d']);return f};
+let fl='All';
+function drawInv(){
+  const opts=['All','Human','Non-human','Flagged'];
+  $('flt').innerHTML=opts.map(o=>{const n=ID.filter(x=>o==='All'||(o==='Human'&&x.t==='Human')||(o==='Non-human'&&x.t!=='Human')||(o==='Flagged'&&flags(x).length)).length;return`<button data-f="${o}" aria-pressed="${fl===o}">${o} <span class="num">(${n})</span></button>`}).join('');
+  const rows=ID.filter(x=>fl==='All'||(fl==='Human'&&x.t==='Human')||(fl==='Non-human'&&x.t!=='Human')||(fl==='Flagged'&&flags(x).length));
+  $('inv').innerHTML=rows.map(x=>{const f=flags(x);return`<tr><td data-l="Identity"><b>${esc(x.n)}</b></td><td data-l="Type"><span class="tag">${esc(x.t)}</span></td><td data-l="Owner">${x.o?esc(x.o):'<span class="flag">None</span>'}</td><td data-l="Authenticator">${esc(x.a)}</td><td data-l="Privilege">${esc(x.p)}</td><td data-l="Flags">${f.length?f.map(z=>`<span class="flag">${z[1]}</span>`).join(''):'<span class="ok">Clean</span>'}</td><td data-l="">${f.length?`<button data-i="${ID.indexOf(x)}">Fix ${esc(f[0][1].replace(/ \d+d/,'').toLowerCase())}</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="7" class="ok">No identities match this filter.</td></tr>';
+}
+$('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fl=b.dataset.f;drawInv()}});
+$('inv').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const x=ID[+b.dataset.i],f=flags(x)[0];
+  const fix={owner:()=>{x.o='Security ops';return`Owner assigned to ${x.n}: Security ops (ID.AM)`},mfa:()=>{x.a='Passkey';return`${x.n} moved to passkey, phishing-resistant (PR.AA, SP 800-63B AAL3)`},rv:()=>{x.rv=0;return`Access review completed for ${x.n}, privilege confirmed (PR.AA-05)`},sec:()=>{x.sec=0;x.a=x.t==='AI agent'?'Workload identity':x.a;return`Credential rotated for ${x.n}, now short-lived (PR.AA)`}}[f[0]]();
+  audit('Discover',fix);drawInv()});
+
+const RQ=[
+{who:'claims-summariser (AI agent)',want:'Read and export on PatientRecords database, standing access',s:86,rec:'Deny',why:['Agent has no named owner','Export goes beyond stated purpose (summaries)','Standing access to sensitive data; JIT available']},
+{who:'k.sibanda (contractor)',want:'VPN admin for 8 hours to patch firewall',s:58,rec:'Approve time-bound',why:['Change ticket CHG-2291 matches','Request is time-bound','Contractor signs in with passkey']},
+{who:'j.moyo (payroll approver)',want:'Add bank-detail change permission in payroll',s:74,rec:'Deny',why:['Combines approve and edit: separation of duties','Account uses push MFA (phishable)','Request came 2 minutes after a new-device sign-in']},
+{who:'triage-bot (AI agent)',want:'Read sign-in logs for the identity alert queue',s:22,rec:'Approve',why:['Owner is Security ops','Read-only, scoped to logs','Credential is short-lived workload identity']}
+];
+function drawReq(){
+  $('reqs').innerHTML=RQ.map((q,i)=>`<div class="panel rq"><div><b>${esc(q.who)}</b><div>${esc(q.want)}</div></div>
+  <div><div style="display:flex;justify-content:space-between;font-size:13px"><span>AI risk score</span><b class="num">${q.s} / 100</b></div><div class="meter"><i style="width:${q.s}%"></i></div></div>
+  <div style="font-size:15px">AI recommends: <b>${esc(q.rec)}</b></div><ul>${q.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
+  ${q.d?`<div class="dec">${esc(q.d)}</div>`:`<div class="acts"><button class="pri" data-q="${i}" data-a="ap">${q.s>=70?'Send to second approver':'Approve'}</button><button data-q="${i}" data-a="jit">Approve 8 hours</button><button data-q="${i}" data-a="dn">Deny</button></div>`}</div>`).join('');
+}
+$('reqs').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=RQ[+b.dataset.q],a=b.dataset.a;
+  const lab=a==='dn'?'Denied':a==='jit'?(q.s>=70?'Time-bound approval sent to second approver':'Approved for 8 hours'):(q.s>=70?'Sent to second approver':'Approved');
+  q.d=`${lab} by r.dube · AI said ${q.rec}`;const agree=(a==='dn'&&q.rec==='Deny')||(a!=='dn'&&q.rec!=='Deny');
+  audit('Govern',`${q.who}: ${lab}. AI recommended ${q.rec} (score ${q.s}); human ${agree?'agreed':'overrode'}`);drawReq()});
+
+let sc=null,timers=[];
+const fmt=m=>m+' min';
+function runSc(){
+  timers.forEach(clearTimeout);timers=[];
+  const ev=[[0,'AI-written payroll lure sent to 40 finance staff, no typos, real names from LinkedIn','bad'],[6,'j.moyo clicks and signs in on an adversary-in-the-middle proxy page','bad']];
+  let blocked=false,det=null;
+  if(on.has('P1')){ev.push([6,'Sign-in refused: passkey is bound to the real domain, proxy captures nothing (P1)','good']);blocked=true}
+  else{ev.push([7,'Attacker replays stolen session cookie from a new device and network','bad']);det=on.has('T2')?9:on.has('T1')?24:52;ev.push([det,on.has('T2')?'Alert: session token reused from new device (T2, DE.CM)':on.has('T1')?'Alert: sign-in outside behaviour baseline (T1, DE.AE)':'User reports odd payroll emails; no alert fired','bad'])}
+  sc={t:blocked?6:det,blocked,start:7,steps:{},rec:false};
+  $('tl').innerHTML='';$('pb').innerHTML='';$('ttc').textContent='…';$('ttcnote').textContent='Scenario running.';
+  $('scnote').textContent=`Using ${on.size} active controls`;
+  audit('Detect','R1 scenario started with controls: '+[...on].join(', '));
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  ev.forEach((x,i)=>timers.push(setTimeout(()=>{$('tl').insertAdjacentHTML('beforeend',`<li class="${x[2]}"><span class="t">${fmt(x[0])}</span>${esc(x[1])}</li>`);if(i===ev.length-1)afterEv()},reduce?0:i*700)));
+}
+const PB=[['revoke','Revoke all sessions and refresh tokens','RS.MI'],['reset','Reset authenticator and require passkey enrolment','PR.AA'],['block','Block attacker network and purge matching lures','RS.MI'],['rules','Check mailbox rules and payroll changes made','RS.AN']];
+function afterEv(){
+  if(sc.blocked){$('ttc').textContent='0 min';$('ttcnote').textContent='No compromise: phishing-resistant authentication stopped R1 at sign-in.';audit('Protect','R1 attack blocked at sign-in by passkeys (P1)');return}
+  $('ttcnote').textContent=`Detected at ${sc.t} min. Run the playbook; each step takes ${on.has('S1')?3:18} min ${on.has('S1')?'with the tested playbook (S1)':'without a tested playbook'}.`;
+  $('ttc').textContent=fmt(sc.t-sc.start);drawPb();
+}
+function drawPb(){
+  const contained=['revoke','reset','block'].every(k=>sc.steps[k]);
+  $('pb').innerHTML='<h3 style="margin:8px 0 2px">Respond</h3>'+PB.map(([k,n,c])=>`<button data-s="${k}" class="${sc.steps[k]?'done':''}" ${sc.steps[k]?'disabled':''}>${sc.steps[k]?'Done: ':''}${esc(n)} <span class="tag">${c}</span></button>`).join('')+
+  `<h3 style="margin:10px 0 2px">Recover</h3><button data-s="rec" class="${sc.rec?'done':''}" ${!contained||sc.rec?'disabled':''}>${sc.rec?'Done: ':''}Restore access, log lessons, update training <span class="tag">RC.RP</span></button>`;
+}
+$('pb').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b||!sc)return;const k=b.dataset.s,cost=on.has('S1')?3:18;
+  if(k==='rec'){sc.rec=true;audit('Recover','R1 incident closed: j.moyo re-enrolled on passkey, lessons logged (RC.RP)');$('tl').insertAdjacentHTML('beforeend',`<li class="good"><span class="t">${fmt(sc.t)}</span>Recovered: access restored on a passkey, lessons fed back to Govern</li>`);drawPb();return}
+  sc.t+=cost;sc.steps[k]=true;const n=PB.find(p=>p[0]===k);
+  $('tl').insertAdjacentHTML('beforeend',`<li class="good"><span class="t">${fmt(sc.t)}</span>${esc(n[1])}</li>`);audit('Respond',`${n[1]} at ${sc.t} min (${n[2]})`);
+  const contained=['revoke','reset','block'].every(x=>sc.steps[x]);const ttc=sc.t-sc.start;$('ttc').textContent=fmt(ttc);
+  if(contained&&!sc.cont){sc.cont=true;$('ttcnote').textContent=ttc<=30?`Contained in ${ttc} min, inside the 30-minute target.`:`Contained in ${ttc} min, ${ttc-30} min over target. Try switching on T2 and S1.`;audit('Respond',`R1 contained in ${ttc} min`)}
+  drawPb()});
+$('run').onclick=runSc;
+
+function drawLog(){$('log').innerHTML=log.map(l=>`<li><span class="tm">${l.t}</span><span class="tag">${esc(l.fn)}</span><span>${esc(l.msg)}</span></li>`).join('')||'<li class="ok">No actions yet.</li>'}
+$('copy').onclick=()=>{const t=log.map(l=>`${l.t}\t${l.fn}\t${l.msg}`).join('\n');navigator.clipboard.writeText(t).then(()=>$('copied').textContent='Copied',()=>$('copied').textContent='Copy was blocked by the browser')};
+
+audit('Govern','Console opened with baseline controls G1 and D2');
+drawSw();drawPosture();drawInv();drawReq();
+}
+</script>
+</body>
+</html>
